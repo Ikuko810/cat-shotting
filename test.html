@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ゲームテスト</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        canvas {
+            border: 2px solid #333;
+            background: #87CEEB;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>ゲームテスト</h1>
+    <canvas id="gameCanvas" width="400" height="300"></canvas>
+    <br>
+    <button id="startBtn">ゲーム開始</button>
+    <button id="pauseBtn">一時停止</button>
+    <button id="resetBtn">リセット</button>
+    
+    <div id="debug"></div>
+    
+    <script>
+        // 簡単なテストゲーム
+        class TestGame {
+            constructor() {
+                this.canvas = document.getElementById('gameCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.gameState = 'menu';
+                this.score = 0;
+                
+                this.setupEventListeners();
+                this.gameLoop();
+                
+                console.log('テストゲーム初期化完了');
+            }
+            
+            setupEventListeners() {
+                document.getElementById('startBtn').addEventListener('click', () => {
+                    console.log('開始ボタンクリック');
+                    this.startGame();
+                });
+                
+                document.getElementById('pauseBtn').addEventListener('click', () => {
+                    console.log('一時停止ボタンクリック');
+                    this.togglePause();
+                });
+                
+                document.getElementById('resetBtn').addEventListener('click', () => {
+                    console.log('リセットボタンクリック');
+                    this.resetGame();
+                });
+            }
+            
+            startGame() {
+                console.log('ゲーム開始');
+                this.gameState = 'playing';
+                this.score = 0;
+                this.updateDebug();
+            }
+            
+            togglePause() {
+                if (this.gameState === 'playing') {
+                    this.gameState = 'paused';
+                } else if (this.gameState === 'paused') {
+                    this.gameState = 'playing';
+                }
+                this.updateDebug();
+            }
+            
+            resetGame() {
+                console.log('ゲームリセット');
+                this.gameState = 'menu';
+                this.score = 0;
+                this.updateDebug();
+            }
+            
+            updateDebug() {
+                document.getElementById('debug').innerHTML = 
+                    `状態: ${this.gameState} | スコア: ${this.score}`;
+            }
+            
+            render() {
+                // 背景をクリア
+                this.ctx.fillStyle = '#87CEEB';
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                // ゲーム状態に応じて描画
+                if (this.gameState === 'playing') {
+                    this.ctx.fillStyle = 'green';
+                    this.ctx.fillRect(50, 50, 50, 50);
+                    this.ctx.fillStyle = 'white';
+                    this.ctx.font = '20px Arial';
+                    this.ctx.fillText('ゲーム中！', 150, 100);
+                } else if (this.gameState === 'paused') {
+                    this.ctx.fillStyle = 'yellow';
+                    this.ctx.fillRect(50, 50, 50, 50);
+                    this.ctx.fillStyle = 'black';
+                    this.ctx.font = '20px Arial';
+                    this.ctx.fillText('一時停止', 150, 100);
+                } else {
+                    this.ctx.fillStyle = 'red';
+                    this.ctx.fillRect(50, 50, 50, 50);
+                    this.ctx.fillStyle = 'white';
+                    this.ctx.font = '20px Arial';
+                    this.ctx.fillText('メニュー', 150, 100);
+                }
+                
+                // スコア表示
+                this.ctx.fillStyle = 'black';
+                this.ctx.font = '16px Arial';
+                this.ctx.fillText(`スコア: ${this.score}`, 20, 250);
+            }
+            
+            gameLoop() {
+                this.render();
+                requestAnimationFrame(() => this.gameLoop());
+            }
+        }
+        
+        // ゲーム開始
+        let testGame;
+        window.addEventListener('load', () => {
+            console.log('ページ読み込み完了');
+            testGame = new TestGame();
+        });
+    </script>
+</body>
+</html>

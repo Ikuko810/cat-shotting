@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猫ちゃんシューティングゲーム 🐱</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🐱 猫ちゃんシューティングゲーム 🐭</h1>
+            <div class="game-stats">
+                <div class="score">スコア: <span id="score">0</span></div>
+                <div class="lives">ライフ: <span id="lives">3</span></div>
+                <div class="difficulty">難易度: <span id="difficulty">1</span></div>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+        </div>
+        
+        <div class="game-controls">
+            <button id="startBtn">ゲーム開始</button>
+            <button id="pauseBtn">一時停止</button>
+            <button id="resetBtn">リセット</button>
+        </div>
+        
+        <div class="instructions">
+            <p>🐱 マウスで猫を動かして、クリックでミルクを発射！</p>
+            <p>🐭 ネズミを倒してスコアを獲得しよう！</p>
+            <p>⌨️ 矢印キーでも操作可能！スペースキーで発射！</p>
+            <p>⚡ パワーアップを取って強くなろう！</p>
+        </div>
+    </div>
+    
+    <script src="script_simple.js"></script>
+</body>
+</html>

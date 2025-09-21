@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ゲーム画像生成</title>
+</head>
+<body>
+    <h1>ゲーム用画像生成</h1>
+    <div id="images"></div>
+    
+    <script>
+        // 猫の画像を生成
+        function createCatImage() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 50;
+            canvas.height = 50;
+            const ctx = canvas.getContext('2d');
+            
+            // 猫の体
+            ctx.fillStyle = '#FFB6C1';
+            ctx.beginPath();
+            ctx.arc(25, 25, 20, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // 猫の耳
+            ctx.fillStyle = '#FFB6C1';
+            ctx.beginPath();
+            ctx.moveTo(15, 15);
+            ctx.lineTo(10, 5);
+            ctx.lineTo(20, 10);
+            ctx.closePath();
+            ctx.fill();
+            
+            ctx.beginPath();
+            ctx.moveTo(35, 15);
+            ctx.lineTo(40, 5);
+            ctx.lineTo(30, 10);
+            ctx.closePath();
+            ctx.fill();
+            
+            // 猫の目
+            ctx.fillStyle = 'black';
+            ctx.beginPath();
+            ctx.arc(20, 22, 2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(30, 22, 2, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // 猫の鼻
+            ctx.fillStyle = '#FF69B4';
+            ctx.beginPath();
+            ctx.arc(25, 27, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // 猫の口
+            ctx.strokeStyle = 'black';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(25, 32, 3, 0, Math.PI);
+            ctx.stroke();
+            
+            return canvas.toDataURL();
+        }
+        
+        // ネズミの画像を生成
+        function createMouseImage() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 40;
+            canvas.height = 40;
+            const ctx = canvas.getContext('2d');
+            
+            // ネズミの体
+            ctx.fillStyle = '#8B4513';
+            ctx.beginPath();
+            ctx.arc(20, 20, 15, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // ネズミの耳
+            ctx.fillStyle = '#8B4513';
+            ctx.beginPath();
+            ctx.arc(12, 12, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(28, 12, 6, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // ネズミの目
+            ctx.fillStyle = 'black';
+            ctx.beginPath();
+            ctx.arc(16, 18, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(24, 18, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // ネズミの鼻
+            ctx.fillStyle = 'pink';
+            ctx.beginPath();
+            ctx.arc(20, 22, 1, 0, Math.PI * 2);
+            ctx.fill();
+            
+            return canvas.toDataURL();
+        }
+        
+        // ミルクの画像を生成
+        function createMilkImage() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 10;
+            canvas.height = 10;
+            const ctx = canvas.getContext('2d');
+            
+            // ミルク
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(5, 5, 4, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // 光沢
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.beginPath();
+            ctx.arc(3, 3, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+            
+            return canvas.toDataURL();
+        }
+        
+        // 画像を生成して表示
+        function generateImages() {
+            const container = document.getElementById('images');
+            
+            // 猫の画像
+            const catImg = document.createElement('img');
+            catImg.src = createCatImage();
+            catImg.style.border = '2px solid #ccc';
+            catImg.style.margin = '10px';
+            container.appendChild(catImg);
+            
+            // ネズミの画像
+            const mouseImg = document.createElement('img');
+            mouseImg.src = createMouseImage();
+            mouseImg.style.border = '2px solid #ccc';
+            mouseImg.style.margin = '10px';
+            container.appendChild(mouseImg);
+            
+            // ミルクの画像
+            const milkImg = document.createElement('img');
+            milkImg.src = createMilkImage();
+            milkImg.style.border = '2px solid #ccc';
+            milkImg.style.margin = '10px';
+            container.appendChild(milkImg);
+            
+            // ダウンロードリンク
+            const downloadDiv = document.createElement('div');
+            downloadDiv.innerHTML = `
+                <h3>画像をダウンロード:</h3>
+                <p><a href="${createCatImage()}" download="cat.png">猫の画像 (cat.png)</a></p>
+                <p><a href="${createMouseImage()}" download="mouse.png">ネズミの画像 (mouse.png)</a></p>
+                <p><a href="${createMilkImage()}" download="milk.png">ミルクの画像 (milk.png)</a></p>
+            `;
+            container.appendChild(downloadDiv);
+        }
+        
+        // ページ読み込み時に画像生成
+        window.addEventListener('load', generateImages);
+    </script>
+</body>
+</html>
